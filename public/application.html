@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CABS - Loan Application</title>
+    <style>
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; }
+        body { background-color: #f9fafb; display: flex; justify-content: center; min-height: 100vh; }
+        .app-container { width: 100%; max-width: 448px; background: white; min-height: 100vh; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); padding-bottom: 40px; }
+        
+        .header { padding: 24px 20px; display: flex; justify-content: space-between; align-items: center; background: white; }
+        .logo-text { font-size: 36px; font-weight: 900; color: #0a1945; letter-spacing: -1.5px; font-family: Arial, sans-serif; }
+        .logo-slash { color: #22c55e; font-style: italic; font-size: 30px; font-weight: 400; margin-left: 4px; }
+        .logo-sub { font-size: 9px; color: #6b7280; margin-top: 4px; font-weight: 500; }
+        .logo-sub span { color: #2d6a4f; font-weight: 700; }
+        .welcome-box { display: flex; flex-direction: column; align-items: center; color: #0a1945; }
+        .welcome-box svg { width: 28px; height: 28px; stroke: currentColor; }
+        .welcome-box span { font-size: 12px; font-weight: 700; margin-top: 4px; }
+        .green-divider { height: 3px; background: #22c55e; width: 100%; margin-bottom: 8px; }
+
+        .content { padding: 16px 20px; }
+        .title { text-align: center; font-size: 24px; font-weight: 700; color: #0a1945; margin-top: 16px; }
+        .subtitle { text-align: center; font-size: 12px; color: #6b7280; margin-top: 8px; margin-bottom: 24px; line-height: 1.5; }
+
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 14px; color: #374151; margin-bottom: 6px; font-weight: 500; }
+        .form-control { width: 100%; border: 1px solid #d1d5db; border-radius: 8px; padding: 12px; font-size: 14px; color: #1f2937; outline: none; background: white; }
+        .form-control:focus { border-color: #0a1945; box-shadow: 0 0 0 1px #0a1945; }
+        select.form-control { background: #f9fafb; }
+
+        .checkbox-row { display: flex; align-items: flex-start; margin-top: 20px; margin-bottom: 16px; }
+        .checkbox-row input { margin-top: 3px; margin-right: 10px; width: 16px; height: 16px; accent-color: #0a1945; }
+        .checkbox-row label { font-size: 12px; color: #4b5563; line-height: 1.4; }
+
+        .btn-submit { width: 100%; background: #0a4b8f; color: white; font-weight: 700; padding: 16px; border-radius: 12px; border: none; font-size: 15px; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .btn-submit:active { transform: scale(0.98); }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div>
+                <div class="logo-text">CABS <span class="logo-slash">//</span></div>
+                <div class="logo-sub">A Member of the <span>🍃 OLDMUTUAL Group</span></div>
+            </div>
+            <div class="welcome-box">
+                <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                <span>Welcome</span>
+            </div>
+        </header>
+        <div class="green-divider"></div>
+
+        <main class="content">
+            <div class="title">Loan Application</div>
+            <div class="subtitle">Please fill in all required details accurately. All information is kept confidential and used only for loan processing and verification only.</div>
+
+            <form onsubmit="submitApplication(event)">
+                <div class="form-group">
+                    <label>Full name</label>
+                    <input type="text" id="fullName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phoneNumber" class="form-control" placeholder="0785345678" required>
+                </div>
+                <div class="form-group">
+                    <label>National ID</label>
+                    <input type="text" id="nationalId" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Loan Amount (USD)</label>
+                    <input type="number" id="loanAmount" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Employment Status</label>
+                    <select id="employment" class="form-control">
+                        <option>Self-Employed</option>
+                        <option>Employed</option>
+                        <option>Unemployed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Monthly Net Income</label>
+                    <input type="number" id="income" class="form-control" placeholder="USD 0.00" required>
+                </div>
+                <div class="form-group">
+                    <label>Repayment</label>
+                    <select id="repayment" class="form-control">
+                        <option value="6">6 months</option>
+                        <option value="12" selected>12 months</option>
+                        <option value="24">24 months</option>
+                        <option value="36">36 months</option>
+                        <option value="48">48 months</option>
+                        <option value="60">60 months</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-row">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I confirm that the information provided is true and I agree to the CABS Loans terms and conditions.</label>
+                </div>
+
+                <button type="submit" class="btn-submit">SUBMIT APPLICATION</button>
+            </form>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('loanAmount').value = sessionStorage.getItem('loanAmount') || 50000;
+        const savedTerm = sessionStorage.getItem('loanTerm') || 12;
+        document.getElementById('repayment').value = savedTerm;
+
+        function submitApplication(e) {
+            e.preventDefault();
+            const phone = document.getElementById('phoneNumber').value;
+            sessionStorage.setItem('userPhone', phone);
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
